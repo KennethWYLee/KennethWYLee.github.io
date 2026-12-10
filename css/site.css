@@ -246,7 +246,7 @@ nav a:focus-visible,
   overflow-wrap: anywhere;
 }
 
-.site-shell:has(#teaching:target) .teaching-nav > summary {
+.site-shell:has(:is(#teaching, #focusflow):target) .teaching-nav > summary {
   color: var(--accent-dark);
   background: var(--accent-light);
 }
@@ -256,6 +256,7 @@ nav a:focus-visible,
 .site-shell:has(#publications:target) nav a[href="#publications"],
 .site-shell:has(#experience:target) nav a[href="#experience"],
 .site-shell:has(#teaching:target) nav a[href="#teaching"],
+.site-shell:has(#focusflow:target) nav a[href="#focusflow"],
 .site-shell:has(#contact:target) nav a[href="#contact"] {
   color: var(--accent-dark);
   background: var(--accent-light);
@@ -305,6 +306,33 @@ h3 {
   margin: 0.7rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+.app-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.app-demo .section-heading {
+  margin-bottom: 0;
+}
+
+.app-demo-runtime {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.app-demo-video {
+  display: block;
+  justify-self: center;
+  width: min(100%, 18rem);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 0.65rem;
+  background: var(--surface);
 }
 
 .section-heading-with-note {
@@ -745,6 +773,10 @@ h3 {
   .focus-list article {
     grid-template-columns: 1fr;
     gap: 0.65rem;
+  }
+
+  .app-demo {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .publication-list li {
