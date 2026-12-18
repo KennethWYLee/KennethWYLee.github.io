@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="機器學習觀念短片：每集一分鐘以內，用動畫講清楚一個觀念。">
+  <meta name="author" content="Wen-Yi Kenneth Lee">
+  <link rel="icon" type="image/png" href="../images/og.png">
+  <link rel="canonical" href="https://kennethwylee.github.io/ml/">
+  <title>ML 觀念短片 | Wen-Yi Kenneth Lee</title>
+  <link rel="preload" href="../assets/vendor/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/vendor/modern-normalize/modern-normalize.css">
+  <style>
+    @font-face { font-family: "Inter"; src: url("../assets/vendor/inter/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --ink: #1d2939; --muted: #526174; --accent: #215b67; --accent-dark: #123f49; --accent-light: #edf5f5; --line: #e2e8ee; --surface: #f6f8fa;
+            --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; }
+    body { margin: 0; color: var(--ink); background: #fff; font-family: var(--sans); line-height: 1.6; }
+    a { color: var(--accent); } a:hover { color: var(--accent-dark); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 24px 64px; }
+    .back { font-size: 15px; text-decoration: none; }
+    h1 { margin: 18px 0 6px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; }
+    .lead { margin: 0 0 24px; color: var(--muted); max-width: 46em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fffffff2; z-index: 1; }
+    label { font-size: 15px; color: var(--muted); }
+    select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; }
+    .topics { display: flex; flex-wrap: wrap; gap: 8px; }
+    .topics button { font: inherit; font-size: 15px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+    .topics button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .count { margin-left: auto; font-size: 14px; color: var(--muted); }
+    ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px 22px; }
+    .card[hidden] { display: none; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #0c0f14; }
+    .meta { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+    h3 { margin: 2px 0 0; font-size: 18px; line-height: 1.35; }
+    .hook { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../">← Wen-Yi Kenneth Lee</a>
+    <h1>ML 觀念短片</h1>
+    <p class="lead">每集一分鐘以內，用動畫講清楚一個機器學習觀念。依課本章節編排，同一系列請依集數觀看。</p>
+    <div class="controls">
+      <label>章節 <select id="chapter"><option value="ch05">第 5 章　降維：PCA、LDA、t-SNE</option></select></label>
+      <div class="topics" role="group" aria-label="主題"><button type="button" data-topic="all" aria-pressed="true">全部</button><button type="button" data-topic="pca" aria-pressed="false">PCA 同一支尺</button><button type="button" data-topic="lda" aria-pressed="false">LDA 分得出來嗎</button><button type="button" data-topic="tsne" aria-pressed="false">t-SNE 沒人教它</button></div>
+      <span class="count" id="count" aria-live="polite">15 支影片</span>
+    </div>
+    <ul id="list">
+<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-01.jpg" width="540" height="960" aria-label="PCA 第 1 集：一千個數字"><source src="ch05/pca-01.mp4" type="video/mp4"></video><p class="meta">PCA 第 1 集・30 秒</p><h3>一千個數字</h3><p class="hook">只留最紅的兩部，所有人都長得一樣。</p></li>
+<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-02.jpg" width="540" height="960" aria-label="PCA 第 2 集：轉動尺"><source src="ch05/pca-02.mp4" type="video/mp4"></video><p class="meta">PCA 第 2 集・26 秒</p><h3>轉動尺</h3><p class="hook">角度不對，全部擠在一起。</p></li>
+<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-03.jpg" width="540" height="960" aria-label="PCA 第 3 集：同一支尺"><source src="ch05/pca-03.mp4" type="video/mp4"></video><p class="meta">PCA 第 3 集・31 秒</p><h3>同一支尺</h3><p class="hook">兩個目標，答案怎麼會一樣？</p></li>
+<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-04.jpg" width="540" height="960" aria-label="PCA 第 4 集：尺倒了"><source src="ch05/pca-04.mp4" type="video/mp4"></video><p class="meta">PCA 第 4 集・32 秒</p><h3>尺倒了</h3><p class="hook">只換了一個單位。</p></li>
+<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-05.jpg" width="540" height="960" aria-label="PCA 第 5 集：同進同退"><source src="ch05/pca-05.mp4" type="video/mp4"></video><p class="meta">PCA 第 5 集・27 秒</p><h3>同進同退</h3><p class="hook">有沒有關係，算得出來。</p></li>
+<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-06.jpg" width="540" height="960" aria-label="PCA 第 6 集：不轉的箭"><source src="ch05/pca-06.mp4" type="video/mp4"></video><p class="meta">PCA 第 6 集・23 秒</p><h3>不轉的箭</h3><p class="hook">每一支都被轉走，除了那一支。</p></li>
+<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-07.jpg" width="540" height="960" aria-label="PCA 第 7 集：變長幾倍"><source src="ch05/pca-07.mp4" type="video/mp4"></video><p class="meta">PCA 第 7 集・26 秒</p><h3>變長幾倍</h3><p class="hook">一個倍數，說出它有多重要。</p></li>
+<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-01.jpg" width="540" height="960" aria-label="LDA 第 1 集：散得最開"><source src="ch05/lda-01.mp4" type="video/mp4"></video><p class="meta">LDA 第 1 集・24 秒</p><h3>散得最開</h3><p class="hook">散得最開的尺，翻開答案，全混在一起。</p></li>
+<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-02.jpg" width="540" height="960" aria-label="LDA 第 2 集：看了答案的尺"><source src="ch05/lda-02.mp4" type="video/mp4"></video><p class="meta">LDA 第 2 集・27 秒</p><h3>看了答案的尺</h3><p class="hook">散得更不開，卻一瓶都沒混。</p></li>
+<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-03.jpg" width="540" height="960" aria-label="LDA 第 3 集：拉開還不夠"><source src="ch05/lda-03.mp4" type="video/mp4"></video><p class="meta">LDA 第 3 集・28 秒</p><h3>拉開還不夠</h3><p class="hook">平均變近，卻分開了。</p></li>
+<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-04.jpg" width="540" height="960" aria-label="LDA 第 4 集：兩支就夠"><source src="ch05/lda-04.mp4" type="video/mp4"></video><p class="meta">LDA 第 4 集・28 秒</p><h3>兩支就夠</h3><p class="hook">十三支尺，有十一支是零。</p></li>
+<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-01.jpg" width="540" height="960" aria-label="t-SNE 第 1 集：一步之遙"><source src="ch05/tsne-01.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 1 集・20 秒</p><h3>一步之遙</h3><p class="hook">圖上一步，走起來四十八公里。</p></li>
+<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-02.jpg" width="540" height="960" aria-label="t-SNE 第 2 集：又拉又推"><source src="ch05/tsne-02.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 2 集・26 秒</p><h3>又拉又推</h3><p class="hook">只拉不推，全部縮成一個點。</p></li>
+<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-03.jpg" width="540" height="960" aria-label="t-SNE 第 3 集：它自己分好了"><source src="ch05/tsne-03.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 3 集・47 秒</p><h3>它自己分好了</h3><p class="hook">1,797 張手寫數字，沒有人告訴它答案。</p></li>
+<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-04.jpg" width="540" height="960" aria-label="t-SNE 第 4 集：別量距離"><source src="ch05/tsne-04.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 4 集・24 秒</p><h3>別量距離</h3><p class="hook">看起來一樣近，其實差十倍。</p></li>
+    </ul>
+    <footer>課本：Raschka, Liu &amp; Mirjalili, <cite>Machine Learning with PyTorch and Scikit-Learn</cite>, Packt, 2022。影片中的資料標示於畫面右上角。</footer>
+  </main>
+  <script>
+    const chapter = document.getElementById('chapter'), buttons = [...document.querySelectorAll('.topics button')], cards = [...document.querySelectorAll('.card')], count = document.getElementById('count');
+    let topic = 'all';
+    function apply() {
+      let n = 0;
+      for (const c of cards) { const show = c.dataset.ch === chapter.value && (topic === 'all' || c.dataset.topic === topic); c.hidden = !show; if (!show) c.querySelector('video').pause(); n += show; }
+      count.textContent = `${n} 支影片`;
+    }
+    buttons.forEach(b => b.onclick = () => { topic = b.dataset.topic; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); apply(); });
+    chapter.onchange = apply;
+    for (const c of cards) c.querySelector('video').addEventListener('play', e => cards.forEach(o => { const v = o.querySelector('video'); if (v !== e.target) v.pause(); }));
+    apply();
+  </script>
+</body>
+</html>

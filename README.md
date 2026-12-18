@@ -6,6 +6,7 @@ Static personal academic website for GitHub Pages.
 
 - [資料庫課程講義與課綱](https://kennethwylee.github.io/Database/)
 - [資料庫 SQL 查詢練習](https://database-query-practice.wy-lee9591.chatgpt.site/)
+- [ML 觀念短片](https://kennethwylee.github.io/ml/)：依課本章節與主題篩選的直式短片，一次發布一章（目前第 5 章）。影片在 `ml/`，由課程端的發布程式產生，請勿手動修改 `ml/index.html`。
 
 從[個人網站](https://kennethwylee.github.io/)展開 **＋ Teaching**，也可以找到這兩個入口。課程講義網站公開，學生不需要取得私人課程 repo 的存取權。
 
