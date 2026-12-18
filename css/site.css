@@ -335,6 +335,16 @@ h3 {
   background: var(--surface);
 }
 
+/* Landscape demo: heading above, video across the full column. */
+.app-demo-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-demo-wide .app-demo-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
 .section-heading-with-note {
   display: flex;
   align-items: baseline;
