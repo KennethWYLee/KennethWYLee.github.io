@@ -10,9 +10,9 @@ Static personal academic website for GitHub Pages.
 - [IoT 動畫與考題](https://kennethwylee.github.io/IoT/animations/)
 - [ML 觀念短片](https://kennethwylee.github.io/ml/)
 
-[Teaching](https://kennethwylee.github.io/#teaching) 按課程列出教材。展開[教學影片](https://kennethwylee.github.io/#teaching-videos)即可依章節、主題或關鍵字找影片，目前收錄 ML 第 5 章 15 支、第 6 章 20 支，以及 2 支實作影片。[Projects](https://kennethwylee.github.io/#projects) 介紹 FocusFlow AI、手勢操控無人車和忙碌的早餐店。
+[Teaching](https://kennethwylee.github.io/#teaching) 按課程列出教材。在 Application to Artificial Intelligence 下可依章節、主題或關鍵字找 ML 觀念短片（第 5 章 15 支、第 6 章 20 支）。Internet of Things 提供手勢操控無人車示範。[Projects](https://kennethwylee.github.io/#projects) 介紹 FocusFlow AI、手勢操控無人車和忙碌的早餐店。
 
-Teaching 的影片清單從課程端產生的 `ml/index.html` 讀取章節、主題和影片清單，請勿手動修改該檔案。實作影片資料在 `videos/videos.js`。分享連結使用 ML 檔名（不含副檔名）或實作影片 ID，請保持唯一，輪替時避免將舊 ID 用於其他內容。
+ML 觀念短片從課程端產生的 `ml/index.html` 讀取章節、主題和影片清單，請勿手動修改該檔案。實作影片資料在 `videos/videos.js`。分享連結使用 ML 檔名（不含副檔名）或實作影片 ID，請保持唯一，輪替時避免將舊 ID 用於其他內容。
 
 ## Contents
 
@@ -20,7 +20,7 @@ Teaching 的影片清單從課程端產生的 `ml/index.html` 讀取章節、主
 - Research areas
 - 12 journal articles, 2011–2025
 - Academic experience and education
-- Teaching resources, a searchable video catalog, projects, and contact links
+- Teaching resources, searchable ML shorts, projects, and contact links
 - INFORMS 2026 daily itinerary and reading, full-text source status, and a separate Tutorial index
 
 ## Local preview
@@ -31,7 +31,7 @@ Use an HTTP preview rather than opening the HTML directly from disk so the brows
 
 ## Design and assets
 
-The desktop layout keeps the academic profile and navigation in a narrow side column. Smaller screens place the profile above the content with visible, wrapping navigation. Recent articles remain visible; earlier publications use the browser's native disclosure control. Teaching includes a collapsible video list. Projects links directly to the relevant videos in Teaching. Legacy links under `/videos/` redirect to Teaching.
+The desktop layout keeps the academic profile and navigation in a narrow side column. Smaller screens place the profile above the content with visible, wrapping navigation. Recent articles remain visible; earlier publications use the browser's native disclosure control. Videos are linked from individual courses and projects. Legacy links under `/videos/` still open the corresponding clip.
 
 Three open-source packages supply static, locally served assets:
 

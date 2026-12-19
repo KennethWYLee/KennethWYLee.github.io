@@ -13,15 +13,15 @@ const projects = [
     poster: 'assets/media/gesture-car-pitch-poster.jpg',
     src: 'assets/media/gesture-car-pitch.mp4'
   }
-].map(item => ({ ...item, group: 'projects', topic: 'projects' }));
+];
 
-const panel = document.querySelector('#teaching-videos');
-const $ = selector => panel.querySelector(selector);
+const panel = document.querySelector('#ml-shorts');
+const $ = selector => document.querySelector(selector);
 const prefix = '#teaching-video-';
 const group = $('#group');
 const topic = $('#topic');
 const query = $('#query');
-const dialog = $('dialog');
+const dialog = $('#player');
 const video = $('video');
 const groups = new Map();
 const topics = new Map();
@@ -115,6 +115,8 @@ function render() {
 function openVideo(item) {
   current = item;
   const index = matches.indexOf(item);
+  dialog.dataset.section = item.group ? 'ml-shorts' : item.id === 'gesture-car' ? 'iot' : 'focusflow';
+  $('#prev').hidden = $('#next').hidden = !item.group;
   $('#prev').disabled = index <= 0;
   $('#next').disabled = index < 0 || index === matches.length - 1;
   $('#title').textContent = item.title;
@@ -129,16 +131,23 @@ function openVideo(item) {
 
 function route() {
   const hash = location.hash;
-  const isVideo = hash.startsWith(prefix);
-  if (!isVideo) dialog.close();
-  if (!isVideo && hash !== '#teaching-videos') return;
-  panel.open = true;
-  if (!dialog.open && !panel.contains(document.activeElement)) {
-    panel.scrollIntoView({ behavior: 'instant' });
+  if (hash === '#teaching-videos') {
+    location.replace('#teaching');
+    return;
   }
-  const item = items.find(entry => prefix + entry.id === hash);
+  if (!hash.startsWith(prefix)) {
+    dialog.close();
+    return;
+  }
+  const item = projects.find(entry => prefix + entry.id === hash)
+    || items.find(entry => prefix + entry.id === hash);
+  if (!item || item.group) panel.open = true;
+  if (!dialog.open && document.activeElement.getAttribute('href') !== hash) {
+    const target = item?.id === 'focusflow' ? $('#focusflow') : item?.id === 'gesture-car' ? $('#iot') : panel;
+    target.scrollIntoView({ behavior: 'instant', block: 'center' });
+  }
   if (item) openVideo(item);
-  else if (isVideo) $('#count').textContent = '這支影片目前未上架';
+  else $('#count').textContent = '這支影片目前未上架';
 }
 
 function step(delta) {
@@ -156,7 +165,7 @@ dialog.onclose = () => {
   video.pause();
   video.removeAttribute('src');
   video.load();
-  if (location.hash.startsWith(prefix)) history.replaceState(null, '', '#teaching-videos');
+  if (location.hash.startsWith(prefix)) history.replaceState(null, '', '#' + dialog.dataset.section);
 };
 $('#copy').onclick = async () => {
   try {
@@ -182,9 +191,6 @@ async function init() {
   } catch (error) {
     $('#fallback').prepend('ML 清單載入失敗，請重新整理。');
   }
-  groups.set('projects', '實作作品');
-  topics.set('projects', '實作作品');
-  items.push(...projects);
   for (const [key, label] of groups) {
     group.add(new Option(label, key));
   }

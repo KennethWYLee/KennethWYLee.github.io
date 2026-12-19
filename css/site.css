@@ -202,12 +202,12 @@ nav a:focus-visible {
   background: var(--accent-light);
 }
 
-.site-shell:not(:has(main :target, #teaching-videos dialog[open])) nav a[href="#research"],
+.site-shell:not(:has(main :target, #player[open])) nav a[href="#research"],
 .site-shell:has(#research:target) nav a[href="#research"],
 .site-shell:has(#publications:target) nav a[href="#publications"],
 .site-shell:has(#experience:target) nav a[href="#experience"],
-.site-shell:has(#teaching:target, #teaching-videos:target, #teaching-videos dialog[open]) nav a[href="#teaching"],
-.site-shell:has(#projects:target, #projects :target) nav a[href="#projects"],
+.site-shell:has(#teaching:target, #teaching :target, #player[open]:not([data-section="focusflow"])) nav a[href="#teaching"],
+.site-shell:has(#projects:target, #projects :target, #player[open][data-section="focusflow"]) nav a[href="#projects"],
 .site-shell:has(#contact:target) nav a[href="#contact"] {
   color: var(--accent-dark);
   background: var(--accent-light);
