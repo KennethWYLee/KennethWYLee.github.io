@@ -1,0 +1,112 @@
+@font-face {
+  font-family: Inter;
+  src: url("../assets/vendor/inter/InterVariable.woff2") format("woff2");
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 1180px;
+  padding: 0 4% 4rem;
+  margin: auto;
+  font: 1rem/1.6 Inter, system-ui, "Microsoft JhengHei", sans-serif;
+  color: #1d2939;
+}
+header, nav, .heading, .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header {
+  padding: 1.3rem 0;
+  border-bottom: 1px solid #dae4e7;
+  font-size: .9rem;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+a { color: #215b67; text-underline-offset: .35em; }
+header a, .grid a { text-decoration: none; }
+header a:hover, [aria-current] { text-decoration: underline 2px; }
+.heading { margin: 2rem 0 1rem; }
+h1, h3, p { margin: 0; }
+h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); }
+h2 { margin: 2rem 0 1rem; font-size: 1.15rem; }
+h2 small { margin-left: .8rem; font-weight: 500; }
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr;
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+input, select, button {
+  background: white;
+  border: 1px solid #bdced4;
+  border-radius: .5rem;
+  color: #123f49;
+  font: inherit;
+  padding: .55rem .7rem;
+  min-width: 0;
+}
+button, select { cursor: pointer; }
+button:hover, button:focus-visible { background: #edf5f5; }
+button:disabled { opacity: .45; cursor: default; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 1rem;
+}
+.grid a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 1rem;
+  border: 1px solid #dae4e7;
+  border-radius: .75rem;
+  overflow: hidden;
+  align-items: center;
+}
+.grid a::after {
+  content: "▶";
+  position: absolute;
+  left: .5rem;
+  bottom: .5rem;
+  background: #123f49e6;
+  color: white;
+  border: 1px solid #ffffffab;
+  border-radius: 50%;
+  width: 1.65rem;
+  line-height: 1.65rem;
+  text-align: center;
+  font-size: .75rem;
+}
+.grid a:hover, .grid a:focus-visible { background: #edf5f5; border-color: #215b67; }
+.grid a div { padding: .75rem .75rem .75rem 0; }
+img { width: 100%; aspect-ratio: 9/16; object-fit: contain; background: #12262c; }
+h3 { font-size: 1.05rem; margin: .2rem 0; color: #1d2939; }
+small, #count { color: #215b67; font-size: .85rem; }
+p { font-size: .9rem; color: #526174; }
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: 1rem;
+  width: min(94vw, 680px);
+  max-height: 96dvh;
+}
+dialog::backdrop { background: #08171ede; }
+.bar { padding: .75rem 1rem; gap: .4rem; }
+.bar h2 { margin: 0; font-size: 1rem; }
+.bar button { white-space: nowrap; font-size: .92rem; }
+video { display: block; width: 100%; height: 65vh; height: 65dvh; background: black; }
+#share { width: 100%; }
+@media (max-width: 800px) {
+  .filters { grid-template-columns: 1.3fr 1fr; }
+  #query { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+  header { font-size: .8rem; gap: .4rem; }
+  nav { gap: .65rem; }
+  .heading { margin-top: 1.25rem; }
+  .grid { gap: .75rem; }
+  .bar { padding: .6rem; }
+  .bar button { padding-inline: .55rem; }
+}

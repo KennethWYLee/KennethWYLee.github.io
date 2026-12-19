@@ -6,9 +6,13 @@ Static personal academic website for GitHub Pages.
 
 - [資料庫課程講義與課綱](https://kennethwylee.github.io/Database/)
 - [資料庫 SQL 查詢練習](https://database-query-practice.wy-lee9591.chatgpt.site/)
-- [ML 觀念短片](https://kennethwylee.github.io/ml/)：依課本章節與主題篩選的直式短片，一次發布一章（目前第 5 章）。影片在 `ml/`，由課程端的發布程式產生，請勿手動修改 `ml/index.html`。
+- [論文導讀與動畫](https://kennethwylee.github.io/Business-Intelligence/paper-reading/)
+- [IoT 動畫與考題](https://kennethwylee.github.io/IoT/animations/)
+- [ML 觀念短片](https://kennethwylee.github.io/ml/)
 
-從[個人網站](https://kennethwylee.github.io/)展開 **＋ Teaching**，也可以找到這兩個入口。課程講義網站公開，學生不需要取得私人課程 repo 的存取權。
+[Teaching](https://kennethwylee.github.io/#teaching) 按課程列出教材。[Videos](https://kennethwylee.github.io/videos/) 可依章節、主題或關鍵字找影片，目前收錄 ML 第 5 章 15 支、第 6 章 20 支，以及 2 支實作影片。[Projects](https://kennethwylee.github.io/#projects) 介紹 FocusFlow AI、手勢操控無人車和忙碌的早餐店。
+
+影片專區從課程端產生的 `ml/index.html` 讀取章節、主題和影片清單，請勿手動修改該檔案。實作影片資料在 `videos/videos.js`。分享連結使用 ML 檔名（不含副檔名）或實作影片 ID，請保持唯一，輪替時避免將舊 ID 用於其他內容。
 
 ## Contents
 
@@ -16,7 +20,7 @@ Static personal academic website for GitHub Pages.
 - Research areas
 - 12 journal articles, 2011–2025
 - Academic experience and education
-- Five selected courses, an expandable Teaching menu, course resources, and contact links
+- Teaching resources, a searchable video catalog, projects, and contact links
 - INFORMS 2026 daily itinerary and reading, full-text source status, and a separate Tutorial index
 
 ## Local preview
@@ -27,7 +31,7 @@ Use an HTTP preview rather than opening the HTML directly from disk so the brows
 
 ## Design and assets
 
-The desktop layout keeps the academic profile and navigation in a narrow side column. Smaller screens place the profile above the content with visible, wrapping navigation. Recent articles remain visible; earlier publications use the browser's native disclosure control. The Teaching menu also uses native disclosure, opens with a pointer or keyboard, and contains the teaching overview, public database handouts, and SQL practice links.
+The desktop layout keeps the academic profile and navigation in a narrow side column. Smaller screens place the profile above the content with visible, wrapping navigation. Recent articles remain visible; earlier publications use the browser's native disclosure control. Teaching, Videos, and Projects are separate navigation links.
 
 Three open-source packages supply static, locally served assets:
 

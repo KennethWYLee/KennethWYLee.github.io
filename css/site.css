@@ -184,8 +184,7 @@ nav {
   border-top: 1px solid var(--line);
 }
 
-nav a,
-.teaching-nav > summary {
+nav a {
   display: flex;
   align-items: center;
   min-height: 42px;
@@ -198,65 +197,17 @@ nav a,
 }
 
 nav a:hover,
-nav a:focus-visible,
-.teaching-nav > summary:hover,
-.teaching-nav > summary:focus-visible {
+nav a:focus-visible {
   color: var(--accent-dark);
   background: var(--accent-light);
 }
 
-.teaching-nav {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.teaching-nav > summary {
-  gap: 0.5rem;
-  cursor: pointer;
-  list-style: none;
-}
-
-.teaching-nav > summary::-webkit-details-marker {
-  display: none;
-}
-
-.teaching-nav-indicator {
-  flex: 0 0 0.9em;
-  text-align: center;
-}
-
-.teaching-nav-indicator::before {
-  content: "+";
-}
-
-.teaching-nav[open] .teaching-nav-indicator::before {
-  content: "−";
-}
-
-.teaching-nav-links {
-  display: grid;
-  gap: 0.1rem;
-  margin: 0.2rem 0 0.3rem 1rem;
-  padding-left: 0.35rem;
-  border-left: 1px solid var(--line);
-}
-
-.teaching-nav-links a {
-  font-size: 0.8125rem;
-  overflow-wrap: anywhere;
-}
-
-.site-shell:has(:is(#teaching, #focusflow):target) .teaching-nav > summary {
-  color: var(--accent-dark);
-  background: var(--accent-light);
-}
-
-.site-shell:not(:has(main section:target)) nav a[href="#research"],
+.site-shell:not(:has(main :target)) nav a[href="#research"],
 .site-shell:has(#research:target) nav a[href="#research"],
 .site-shell:has(#publications:target) nav a[href="#publications"],
 .site-shell:has(#experience:target) nav a[href="#experience"],
 .site-shell:has(#teaching:target) nav a[href="#teaching"],
-.site-shell:has(#focusflow:target) nav a[href="#focusflow"],
+.site-shell:has(#projects:target, #projects :target) nav a[href="#projects"],
 .site-shell:has(#contact:target) nav a[href="#contact"] {
   color: var(--accent-dark);
   background: var(--accent-light);
@@ -308,41 +259,9 @@ h3 {
   font-size: 0.9375rem;
 }
 
-.app-demo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
-  align-items: center;
-  gap: 1rem 2rem;
-}
-
-.app-demo .section-heading {
-  margin-bottom: 0;
-}
-
-.app-demo-runtime {
-  margin: 0.85rem 0 0;
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-.app-demo-video {
-  display: block;
-  justify-self: center;
-  width: min(100%, 18rem);
-  height: auto;
-  aspect-ratio: 9 / 16;
-  border-radius: 0.65rem;
-  background: var(--surface);
-}
-
-/* Landscape demo: heading above, video across the full column. */
-.app-demo-wide {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.app-demo-wide .app-demo-video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+#projects article:target {
+  background: var(--accent-light);
+  scroll-margin-top: 2rem;
 }
 
 .section-heading-with-note {
@@ -728,8 +647,7 @@ h3 {
     border-bottom: 1px solid var(--line);
   }
 
-  nav a,
-  .teaching-nav > summary {
+  nav a {
     min-height: 44px;
     padding: 0.4rem 0.65rem;
   }
@@ -759,8 +677,7 @@ h3 {
     gap: 0.15rem;
   }
 
-  nav a,
-  .teaching-nav > summary {
+  nav a {
     padding-inline: 0.6rem;
     font-size: 0.8125rem;
   }
@@ -783,10 +700,6 @@ h3 {
   .focus-list article {
     grid-template-columns: 1fr;
     gap: 0.65rem;
-  }
-
-  .app-demo {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .publication-list li {

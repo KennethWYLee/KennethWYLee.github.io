@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>影片專區 · Wen-Yi Kenneth Lee</title>
+  <meta name="description" content="依章節、主題與關鍵字搜尋 ML 觀念短片、FocusFlow AI 和手勢操控無人車示範影片。">
+  <link rel="stylesheet" href="videos.css">
+  <script src="videos.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="../">← Kenneth Lee</a>
+    <nav aria-label="主選單">
+      <a href="../#teaching">Teaching</a>
+      <a href="./" aria-current="page">Videos</a>
+      <a href="../#projects">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>影片專區</h1>
+      <span id="count" role="status">載入中…</span>
+    </div>
+    <div class="filters">
+      <input type="search" id="query" aria-label="搜尋影片" placeholder="搜尋片名或關鍵字">
+      <select id="group" aria-label="章節或作品"><option value="">全部影片</option></select>
+      <select id="topic" aria-label="主題"><option value="">全部主題</option></select>
+    </div>
+    <p id="fallback">可直接開啟 <a href="../ml/">ML 觀念短片</a>、<a href="../assets/media/focusflow-promo-vertical.mp4">FocusFlow AI</a> 或 <a href="../assets/media/gesture-car-pitch.mp4">手勢操控無人車</a>。</p>
+    <p id="empty" hidden>找不到符合條件的影片。<button id="reset">清除篩選</button></p>
+    <div id="results"></div>
+  </main>
+  <dialog aria-labelledby="title">
+    <div class="bar"><h2 id="title"></h2><button id="close" autofocus>關閉</button></div>
+    <video controls playsinline></video>
+    <div class="bar">
+      <button id="prev">上一支</button>
+      <button id="copy">複製連結</button>
+      <button id="next">下一支</button>
+    </div>
+    <input id="share" readonly hidden aria-label="分享網址">
+  </dialog>
+</body>
+</html>
