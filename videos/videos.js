@@ -4,18 +4,20 @@ const projects = [
   {
     id: 'focusflow', title: 'FocusFlow AI', meta: 'App 操作示範・28 秒',
     hook: '針對課程影片提問，從回答跳回老師講解的片段。',
-    poster: '../assets/media/focusflow-promo-poster.jpg',
-    src: '../assets/media/focusflow-promo-vertical.mp4'
+    poster: 'assets/media/focusflow-promo-poster.jpg',
+    src: 'assets/media/focusflow-promo-vertical.mp4'
   },
   {
     id: 'gesture-car', title: '手勢操控無人車', meta: '情境模擬動畫・15 秒',
     hook: '用鏡頭辨識手勢，控制 IoT 無人車前進、加速、轉彎與停車。',
-    poster: '../assets/media/gesture-car-pitch-poster.jpg',
-    src: '../assets/media/gesture-car-pitch.mp4'
+    poster: 'assets/media/gesture-car-pitch-poster.jpg',
+    src: 'assets/media/gesture-car-pitch.mp4'
   }
 ].map(item => ({ ...item, group: 'projects', topic: 'projects' }));
 
-const $ = selector => document.querySelector(selector);
+const panel = document.querySelector('#teaching-videos');
+const $ = selector => panel.querySelector(selector);
+const prefix = '#teaching-video-';
 const group = $('#group');
 const topic = $('#topic');
 const query = $('#query');
@@ -28,7 +30,7 @@ let matches = [];
 let current;
 
 async function readML() {
-  const response = await fetch('../ml/index.html', { cache: 'no-cache' });
+  const response = await fetch('ml/index.html', { cache: 'no-cache' });
   if (!response.ok) throw Error(response.status);
   // Keep the course page inert. Only its text and media paths are used.
   const template = document.createElement('template');
@@ -83,7 +85,7 @@ function render() {
     return (!group.value || item.group === group.value) &&
       (!topic.value || item.topic === topic.value) && words.every(word => text.includes(word));
   });
-  $('#count').textContent = matches.length + ' 支影片';
+  $('#count').textContent = matches.length + ' 支';
   $('#empty').hidden = matches.length > 0;
   const results = $('#results');
   results.replaceChildren();
@@ -94,17 +96,17 @@ function render() {
     grid.className = 'grid';
     for (const item of list) {
       const link = document.createElement('a');
-      link.href = '#' + item.id;
+      link.href = prefix + item.id;
       const image = new Image();
       image.alt = '';
       image.loading = 'lazy';
       image.src = item.poster;
       const info = document.createElement('div');
-      info.append(element('small', item.meta), element('h3', item.title), element('p', item.hook));
+      info.append(element('small', item.meta), element('h4', item.title), element('p', item.hook));
       link.append(image, info);
       grid.append(link);
     }
-    const heading = element('h2', label);
+    const heading = element('h3', label);
     heading.append(element('small', list.length + ' 支'));
     results.append(heading, grid);
   }
@@ -126,18 +128,23 @@ function openVideo(item) {
 }
 
 function route() {
-  const item = items.find(entry => entry.id === location.hash.slice(1));
-  if (item) openVideo(item);
-  else {
-    dialog.close();
-    if (location.hash) $('#count').textContent = '這支影片目前未上架';
+  const hash = location.hash;
+  const isVideo = hash.startsWith(prefix);
+  if (!isVideo) dialog.close();
+  if (!isVideo && hash !== '#teaching-videos') return;
+  panel.open = true;
+  if (!dialog.open && !panel.contains(document.activeElement)) {
+    panel.scrollIntoView({ behavior: 'instant' });
   }
+  const item = items.find(entry => prefix + entry.id === hash);
+  if (item) openVideo(item);
+  else if (isVideo) $('#count').textContent = '這支影片目前未上架';
 }
 
 function step(delta) {
   const item = matches[matches.indexOf(current) + delta];
   if (item) {
-    history.replaceState(null, '', '#' + item.id);
+    history.replaceState(null, '', prefix + item.id);
     openVideo(item);
   }
 }
@@ -149,7 +156,7 @@ dialog.onclose = () => {
   video.pause();
   video.removeAttribute('src');
   video.load();
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if (location.hash.startsWith(prefix)) history.replaceState(null, '', '#teaching-videos');
 };
 $('#copy').onclick = async () => {
   try {

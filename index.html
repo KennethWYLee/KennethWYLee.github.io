@@ -25,6 +25,8 @@
   <link rel="preload" href="assets/vendor/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/modern-normalize/modern-normalize.css">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="videos/videos.css?v=2">
+  <script src="videos/videos.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -47,7 +49,6 @@
         <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#teaching">Teaching</a>
-        <a href="videos/">Videos</a>
         <a href="#projects">Projects</a>
         <a href="informs-2026.html" target="_blank" rel="noopener noreferrer" aria-label="INFORMS 2026 (opens in a new tab)">INFORMS 2026</a>
         <a href="#contact">Contact</a>
@@ -232,6 +233,27 @@
         <h2 id="teaching-title">Teaching</h2>
         <p class="section-summary">Selected courses from the 2025–26 academic year, covering AI applications, financial technology, business intelligence, databases, web design, and the Internet of Things.</p>
       </div>
+      <details id="teaching-videos" lang="zh-Hant">
+        <summary>教學影片 <span id="count" role="status"></span></summary>
+        <div class="filters">
+          <input type="search" id="query" aria-label="搜尋影片" placeholder="搜尋片名或關鍵字">
+          <select id="group" aria-label="章節或作品"><option value="">全部影片</option></select>
+          <select id="topic" aria-label="主題"><option value="">全部主題</option></select>
+        </div>
+        <p id="fallback">可直接開啟 <a href="ml/">ML 觀念短片</a>、<a href="assets/media/focusflow-promo-vertical.mp4">FocusFlow AI</a> 或 <a href="assets/media/gesture-car-pitch.mp4">手勢操控無人車</a>。</p>
+        <p id="empty" hidden>找不到符合條件的影片。<button id="reset">清除篩選</button></p>
+        <div id="results"></div>
+        <dialog aria-labelledby="title">
+          <div class="bar"><h3 id="title"></h3><button id="close" autofocus>關閉</button></div>
+          <video controls playsinline></video>
+          <div class="bar">
+            <button id="prev">上一支</button>
+            <button id="copy">複製連結</button>
+            <button id="next">下一支</button>
+          </div>
+          <input id="share" readonly hidden aria-label="分享網址">
+        </dialog>
+      </details>
       <ul class="teaching-list">
         <li>
           <h3>Application to Artificial Intelligence</h3>
@@ -277,14 +299,14 @@
           <h3>FocusFlow AI</h3>
           <div>
             <p>學生可以針對課程影片提問，從回答跳回老師講解的片段，也能用 LINE 提問。教師可查看學生常問的問題，製作教學短片並審核發布。</p>
-            <p class="research-links"><a href="videos/#focusflow">觀看 App 操作示範 · 28 秒</a></p>
+            <p class="research-links"><a href="#teaching-video-focusflow">觀看 App 操作示範 · 28 秒</a></p>
           </div>
         </article>
         <article id="gesture-car">
           <h3>手勢操控無人車</h3>
           <div>
             <p>不用遙控器，用一般鏡頭辨識手勢，即時控制 IoT 無人車：一根手指前進、兩根手指加速、手指一斜轉彎、張開手掌停車。</p>
-            <p class="research-links"><a href="videos/#gesture-car">觀看情境模擬動畫 · 15 秒</a></p>
+            <p class="research-links"><a href="#teaching-video-gesture-car">觀看情境模擬動畫 · 15 秒</a></p>
           </div>
         </article>
         <article id="game">
