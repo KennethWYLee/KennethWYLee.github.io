@@ -36,25 +36,24 @@ async function readML() {
   const template = document.createElement('template');
   template.innerHTML = await response.text();
   const doc = template.content;
-  for (const option of doc.querySelectorAll('#chapter option')) {
-    const label = option.textContent.split(/[：（]/)[0].replace('　', ' · ');
-    groups.set(option.value, 'ML ' + label);
-  }
-  for (const button of doc.querySelectorAll('.topics button:not([data-topic="all"])')) {
-    topics.set(button.dataset.topic, button.textContent);
-  }
-  const cards = [...doc.querySelectorAll('#list li.card')];
+  // 影片在 Google 雲端硬碟（需登入），這裡只列清單，點了就到 ML 頁面的那一支。
+  const cards = [...doc.querySelectorAll('.card')];
   if (!cards.length) throw Error('找不到 ML 影片清單');
+  const chapters = [...doc.querySelectorAll('h2.chapter')].map(node => node.textContent.split('：')[0].replace('　', ' · '));
   return cards.map(card => {
-    const src = new URL(card.querySelector('source').getAttribute('src'), response.url);
+    const key = card.id.split('-')[0];
+    if (!groups.has(key)) groups.set(key, 'ML ' + chapters[groups.size]);
+    const name = card.closest('section').querySelector('h3.group')?.firstChild.textContent || '總覽';
+    topics.set(name, name);
+    const plain = card.querySelector('.plain').cloneNode(true);
+    plain.querySelector('b')?.remove();
     return {
-      id: src.pathname.split('/').pop().replace(/\.mp4$/, ''),
-      src: src.href,
-      poster: new URL(card.querySelector('video').getAttribute('poster'), response.url).href,
-      group: card.dataset.ch, topic: card.dataset.topic,
-      title: card.querySelector('h3').textContent,
+      id: card.id, link: 'ml/#' + card.id,
+      poster: new URL(card.querySelector('img').getAttribute('src'), response.url).href,
+      group: key, topic: name,
+      title: card.querySelector('h3, h4').textContent,
       meta: card.querySelector('.meta').textContent,
-      hook: card.querySelector('.hook').textContent
+      hook: plain.textContent
     };
   });
 }
@@ -96,7 +95,7 @@ function render() {
     grid.className = 'grid';
     for (const item of list) {
       const link = document.createElement('a');
-      link.href = prefix + item.id;
+      link.href = item.link;
       const image = new Image();
       image.alt = '';
       image.loading = 'lazy';
@@ -139,8 +138,7 @@ function route() {
     dialog.close();
     return;
   }
-  const item = projects.find(entry => prefix + entry.id === hash)
-    || items.find(entry => prefix + entry.id === hash);
+  const item = projects.find(entry => prefix + entry.id === hash);
   if (!item || item.group) panel.open = true;
   if (!dialog.open && document.activeElement.getAttribute('href') !== hash) {
     const target = item?.id === 'focusflow' ? $('#focusflow') : item?.id === 'gesture-car' ? $('#iot') : panel;

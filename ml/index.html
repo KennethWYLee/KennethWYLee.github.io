@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="機器學習觀念短片：每集一分鐘以內，用動畫講清楚一個觀念。">
+  <meta name="description" content="機器學習觀念短片：先看總覽，再一支影片講課本的一句話或一個公式。">
   <meta name="author" content="Wen-Yi Kenneth Lee">
   <link rel="icon" type="image/png" href="../images/og.png">
   <link rel="canonical" href="https://kennethwylee.github.io/ml/">
@@ -21,33 +21,49 @@
     .back { font-size: 15px; text-decoration: none; }
     h1 { margin: 18px 0 6px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; }
     .lead { margin: 0 0 24px; color: var(--muted); max-width: 46em; }
-    .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fffffff2; z-index: 1; }
-    label { font-size: 15px; color: var(--muted); }
-    select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; }
-    .topics { display: flex; flex-wrap: wrap; gap: 8px; }
-    .topics button { font: inherit; font-size: 15px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
-    .topics button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .count { margin-left: auto; font-size: 14px; color: var(--muted); }
-    ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px 22px; }
-    .card[hidden] { display: none; }
-    video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #0c0f14; }
-    .meta { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
-    h3 { margin: 2px 0 0; font-size: 18px; line-height: 1.35; }
-    .hook { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    .jump { display: flex; gap: 8px; padding: 10px 0; position: sticky; top: 0; background: #fffffff2; z-index: 1; border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .jump a { padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+    .jump a:hover { background: var(--accent-light); }
+    [id] { scroll-margin-top: 72px; }
+    .chapter { margin: 32px 0 14px; font-size: 26px; line-height: 1.3; }
+    .play, .film iframe { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 9 / 16; padding: 0; overflow: hidden; border-radius: 12px; background: #FBF5E9; border: 1px solid var(--line); }
+    .film iframe { background: #000; }
+    .play { position: relative; cursor: pointer; } .play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .play span { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #1d2939d9; }
+    .play span::after { content: ""; position: absolute; left: 29px; top: 21px; border-left: 27px solid #fff; border-top: 17px solid transparent; border-bottom: 17px solid transparent; }
+    .play:hover span { background: #c23b2b; }
+    .open { display: inline-block; margin-top: 8px; font-size: 14px; }
+    .login { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 0 0 18px; padding: 14px 18px; border-radius: 12px; background: var(--accent-light); }
+    .login p { margin: 0; flex: 1 1 320px; } .login a { padding: 10px 20px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; } .login a:hover { background: var(--accent-dark); }
+    .overview { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 36px; align-items: center; background: #FBF5E9; border-radius: 18px; padding: 24px; }
+    .overview h3 { margin: 6px 0; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.3; }
+    .overview .plain { font-size: 18px; margin: 14px 0 0; }
+    .tag { display: inline-block; margin: 0; padding: 3px 14px; border-radius: 999px; background: #c23b2b; color: #fff; font-weight: 700; font-size: 15px; }
+    .next { margin: 14px 0 0; color: var(--muted); }
+    .group { margin: 48px 0 0; padding-bottom: 8px; border-bottom: 3px solid var(--ink); font-size: 28px; }
+    .group small { margin-left: 14px; font-size: 16px; font-weight: 400; color: var(--muted); }
+    ul { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px 34px; }
+    .meta { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+    h4 { margin: 2px 0 10px; font-size: 20px; line-height: 1.35; }
+    .book { border-left: 4px solid #F2AE2E; background: #FFFAEF; border-radius: 0 10px 10px 0; padding: 12px 14px; }
+    .where { margin: 0; font-size: 15px; font-weight: 700; }
+    .sec { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+    blockquote { margin: 8px 0 0; font-size: 15px; line-height: 1.5; font-style: italic; }
+    blockquote::before { content: "“"; } blockquote::after { content: "”"; }
+    math { margin: 12px 0 4px; font-size: 17px; overflow-x: auto; overflow-y: hidden; }
+    .book .plain { margin: 10px 0 0; font-size: 16px; }
+    .plain b { margin-right: 8px; color: #a5321f; }
     @media (max-width: 640px) {
       .wrap { padding: 14px 14px 48px; }
       h1 { margin-top: 10px; }
-      .lead { margin-bottom: 14px; font-size: 15px; }
-      .controls { gap: 8px 12px; padding: 10px 0; }
-      select { min-height: 40px; }
-      .topics { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      .topics::-webkit-scrollbar { display: none; }
-      .topics button { white-space: nowrap; min-height: 40px; padding: 8px 16px; }
-      .count { margin-left: 0; }
-      ul { grid-template-columns: 1fr; gap: 36px; }
-      .card { text-align: center; }
-      video { width: min(100%, calc(76svh * 9 / 16)); margin: 0 auto; }
-      h3 { font-size: 20px; }
+      .lead { margin-bottom: 14px; font-size: 16px; }
+      .jump a { min-height: 40px; padding: 8px 16px; }
+      .overview { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
+      .group small { display: block; margin: 2px 0 0; }
+      ul { grid-template-columns: 1fr; gap: 44px; }
+      .play, .film iframe { width: min(100%, calc(78svh * 9 / 16)); margin: 0 auto; } .open { font-size: 16px; padding: 6px 0; }
+      h4 { font-size: 22px; } math { font-size: 19px; } .where { font-size: 17px; } .sec { font-size: 15px; }
+      blockquote { font-size: 16px; } .book .plain { font-size: 18px; }
     }
     footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
   </style>
@@ -56,51 +72,47 @@
   <main class="wrap">
     <a class="back" href="../">← Wen-Yi Kenneth Lee</a>
     <h1>ML 觀念短片</h1>
-    <p class="lead">每集一分鐘以內，用動畫講清楚一個機器學習觀念，看之前不妨先猜猜答案；看完會自動接下一集。依課本章節編排，同一系列請依集數觀看。</p>
-    <div class="controls">
-      <label>章節 <select id="chapter"><option value="ch05" selected>第 5 章　降維：PCA、LDA、t-SNE</option></select></label>
-      <div class="topics" role="group" aria-label="主題"><button type="button" data-topic="all" data-ch="*" aria-pressed="true">全部</button><button type="button" data-topic="pca" data-ch="ch05" aria-pressed="false">PCA 同一支尺</button><button type="button" data-topic="lda" data-ch="ch05" aria-pressed="false">LDA 分得出來嗎</button><button type="button" data-topic="tsne" data-ch="ch05" aria-pressed="false">t-SNE 沒人教它</button></div>
-      <span class="count" id="count" aria-live="polite">17 支影片</span>
-    </div>
-    <ul id="list">
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-01.jpg" width="540" height="960" aria-label="PCA 第 1 集：一千個數字"><source src="ch05/pca-01.mp4" type="video/mp4"></video><p class="meta">PCA 第 1 集・53 秒</p><h3>一千個數字</h3><p class="hook">只留最熱門的兩部，所有人都長得一樣。</p></li>
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-02.jpg" width="540" height="960" aria-label="PCA 第 2 集：轉動尺"><source src="ch05/pca-02.mp4" type="video/mp4"></video><p class="meta">PCA 第 2 集・45 秒</p><h3>轉動尺</h3><p class="hook">角度不對，全部擠在一起。</p></li>
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-03.jpg" width="540" height="960" aria-label="PCA 第 3 集：同一支尺"><source src="ch05/pca-03.mp4" type="video/mp4"></video><p class="meta">PCA 第 3 集・52 秒</p><h3>同一支尺</h3><p class="hook">兩個目標，答案怎麼會一樣？</p></li>
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-04.jpg" width="540" height="960" aria-label="PCA 第 4 集：尺倒了"><source src="ch05/pca-04.mp4" type="video/mp4"></video><p class="meta">PCA 第 4 集・56 秒</p><h3>尺倒了</h3><p class="hook">只換了一個單位。</p></li>
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-05.jpg" width="540" height="960" aria-label="PCA 第 5 集：同進同退"><source src="ch05/pca-05.mp4" type="video/mp4"></video><p class="meta">PCA 第 5 集・52 秒</p><h3>同進同退</h3><p class="hook">有沒有關係，算得出來。</p></li>
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-06.jpg" width="540" height="960" aria-label="PCA 第 6 集：表會推箭"><source src="ch05/pca-06.mp4" type="video/mp4"></video><p class="meta">PCA 第 6 集・52 秒</p><h3>表會推箭</h3><p class="hook">不用量 24 個人，一張表就知道尺有多散。</p></li>
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-07.jpg" width="540" height="960" aria-label="PCA 第 7 集：不轉的箭"><source src="ch05/pca-07.mp4" type="video/mp4"></video><p class="meta">PCA 第 7 集・35 秒</p><h3>不轉的箭</h3><p class="hook">每一支都被轉走，除了那一支。</p></li>
-<li class="card" data-ch="ch05" data-topic="pca"><video controls playsinline preload="none" poster="ch05/pca-08.jpg" width="540" height="960" aria-label="PCA 第 8 集：變長幾倍"><source src="ch05/pca-08.mp4" type="video/mp4"></video><p class="meta">PCA 第 8 集・45 秒</p><h3>變長幾倍</h3><p class="hook">一個倍數，說出它有多重要。</p></li>
-<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-01.jpg" width="540" height="960" aria-label="LDA 第 1 集：散得最開"><source src="ch05/lda-01.mp4" type="video/mp4"></video><p class="meta">LDA 第 1 集・31 秒</p><h3>散得最開</h3><p class="hook">散得最開的尺，翻開答案，全混在一起。</p></li>
-<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-02.jpg" width="540" height="960" aria-label="LDA 第 2 集：看了答案的尺"><source src="ch05/lda-02.mp4" type="video/mp4"></video><p class="meta">LDA 第 2 集・40 秒</p><h3>看了答案的尺</h3><p class="hook">散得更不開，卻一瓶都沒混。</p></li>
-<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-03.jpg" width="540" height="960" aria-label="LDA 第 3 集：拉開還不夠"><source src="ch05/lda-03.mp4" type="video/mp4"></video><p class="meta">LDA 第 3 集・46 秒</p><h3>拉開還不夠</h3><p class="hook">平均變近，卻分開了。</p></li>
-<li class="card" data-ch="ch05" data-topic="lda"><video controls playsinline preload="none" poster="ch05/lda-04.jpg" width="540" height="960" aria-label="LDA 第 4 集：兩支就夠"><source src="ch05/lda-04.mp4" type="video/mp4"></video><p class="meta">LDA 第 4 集・81 秒</p><h3>兩支就夠</h3><p class="hook">13 種成分，最多用得到幾支尺？</p></li>
-<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-01.jpg" width="540" height="960" aria-label="t-SNE 第 1 集：一步之遙"><source src="ch05/tsne-01.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 1 集・40 秒</p><h3>一步之遙</h3><p class="hook">看起來就在隔壁，沿著紙走要 48 公分。</p></li>
-<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-02.jpg" width="540" height="960" aria-label="t-SNE 第 2 集：又拉又推"><source src="ch05/tsne-02.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 2 集・38 秒</p><h3>又拉又推</h3><p class="hook">只拉不推，全部縮成一個點。</p></li>
-<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-03.jpg" width="540" height="960" aria-label="t-SNE 第 3 集：它自己分好了"><source src="ch05/tsne-03.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 3 集・72 秒</p><h3>它自己分好了</h3><p class="hook">1,797 張手寫數字，沒有人告訴它答案。</p></li>
-<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-04.jpg" width="540" height="960" aria-label="t-SNE 第 4 集：別量距離"><source src="ch05/tsne-04.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 4 集・47 秒</p><h3>別量距離</h3><p class="hook">看起來一樣近，其實差十倍。</p></li>
-<li class="card" data-ch="ch05" data-topic="tsne"><video controls playsinline preload="none" poster="ch05/tsne-05.jpg" width="540" height="960" aria-label="t-SNE 第 5 集：看幾個鄰居"><source src="ch05/tsne-05.mp4" type="video/mp4"></video><p class="meta">t-SNE 第 5 集・66 秒</p><h3>看幾個鄰居</h3><p class="hook">同一份資料，換一個數字，島就碎了。</p></li>
-    </ul>
-    <footer>課本：Raschka, Liu &amp; Mirjalili, <cite>Machine Learning with PyTorch and Scikit-Learn</cite>, Packt, 2022。影片中的資料標示於畫面右上角。</footer>
+    <p class="lead">沒看過課本也可以看。先看總覽，知道這一章在做什麼；接下來每支影片只講課本的一句話或一個公式，影片下面寫著是第幾頁、哪一句。</p>
+    <div class="login"><p><b>影片需要登入。</b>請先用老師開放的學校帳號登入 Google，再回到這一頁按播放。沒有開放的帳號只能看文字。</p><a href="https://accounts.google.com/AccountChooser?hd=ntub.edu.tw&amp;continue=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F1eiwgPsPLlUiK7pJZdqRuLkpxbpH8_wB4" target="_blank" rel="noopener">用學校帳號登入</a></div>
+    <nav class="jump" aria-label="跳到"><a href="#ch05-01">總覽</a><a href="#ch05-PCA">PCA</a><a href="#ch05-LDA">LDA</a><a href="#ch05-t-SNE">t-SNE</a></nav>
+<h2 class="chapter">第 5 章　降維：PCA、LDA、t-SNE</h2>
+<section class="overview card" id="ch05-01"><div class="film"><button class="play" type="button" data-id="1fjDFtCfadMU7nPywh71ADYq_QQUWyZZz" data-title="總覽：把很多數字，變成一張圖" aria-label="播放：總覽：把很多數字，變成一張圖"><img src="ch05/01.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1fjDFtCfadMU7nPywh71ADYq_QQUWyZZz/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="tag">先看這一支</p><h3>總覽：把很多數字，變成一張圖</h3><p class="meta">2 分 58 秒・課本第 139–169 頁</p><p class="plain">沒看過課本也看得懂：PCA、LDA、t-SNE 各在做什麼、什麼時候用哪一個。</p><p class="next">看完再依順序看下面的影片，每一支只講課本的一句話或一個公式。</p></div></section>
+<section><h3 class="group" id="ch05-PCA">PCA<small>不看答案，找資料散得最開的方向</small></h3>
+<ul>
+<li class="card" id="ch05-02"><div class="film"><button class="play" type="button" data-id="100E-9OpLlwyXWvteCj-pN4vWzf03B0St" data-title="挑幾個，還是混成新的" aria-label="播放：挑幾個，還是混成新的"><img src="ch05/02.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/100E-9OpLlwyXWvteCj-pN4vWzf03B0St/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">1・55 秒</p><h4>挑幾個，還是混成新的</h4><div class="book"><p class="where">課本第 139 頁・這一句</p><p class="sec" lang="en">Unsupervised dimensionality reduction via principal component analysis</p><blockquote lang="en">while we maintain the original features when we use feature selection algorithms, […] we use feature extraction to transform or project the data onto a new feature space.</blockquote><p class="plain"><b>白話</b>「挑」是留下原來的欄位，「混」是用全部欄位做出新的數字。PCA 和 LDA 都是用混的。</p></div></div></li>
+<li class="card" id="ch05-03"><div class="film"><button class="play" type="button" data-id="1kN05JyIT3LFAQcfkT_gMJ-k2AQ5FWrs0" data-title="找資料散得最開的方向" aria-label="播放：找資料散得最開的方向"><img src="ch05/03.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1kN05JyIT3LFAQcfkT_gMJ-k2AQ5FWrs0/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">2・1 分 01 秒</p><h4>找資料散得最開的方向</h4><div class="book"><p class="where">課本第 140 頁・這一句</p><p class="sec" lang="en">The main steps in principal component analysis</p><blockquote lang="en">PCA aims to find the directions of maximum variance in high-dimensional data</blockquote><p class="plain"><b>白話</b>PCA 找的是資料散得最開的方向。</p></div></div></li>
+<li class="card" id="ch05-04"><div class="film"><button class="play" type="button" data-id="1djERP1jeD61OCsBnhcGJWGfMr7inQURr" data-title="十三個數字，怎麼變成兩個" aria-label="播放：十三個數字，怎麼變成兩個"><img src="ch05/04.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1djERP1jeD61OCsBnhcGJWGfMr7inQURr/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">3・1 分 07 秒</p><h4>十三個數字，怎麼變成兩個</h4><div class="book"><p class="where">課本第 140 頁・第 2 個公式</p><p class="sec" lang="en">The main steps in principal component analysis</p><math display="block"><mi mathvariant="bold">x</mi><mi mathvariant="bold">W</mi><mo>=</mo><mi mathvariant="bold">z</mi></math><p class="plain"><b>白話</b>每個數字乘上配方 W，再加起來，就得到新的數字 z。</p></div></div></li>
+<li class="card" id="ch05-05"><div class="film"><button class="play" type="button" data-id="1EJEApJGTNxFwk76bLIWCvN3cbvhma77i" data-title="單位不同，結果就被帶走" aria-label="播放：單位不同，結果就被帶走"><img src="ch05/05.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1EJEApJGTNxFwk76bLIWCvN3cbvhma77i/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">4・1 分 08 秒</p><h4>單位不同，結果就被帶走</h4><div class="book"><p class="where">課本第 141 頁・這一句</p><p class="sec" lang="en">The main steps in principal component analysis</p><blockquote lang="en">PCA directions are highly sensitive to data scaling, and we need to standardize the features prior to PCA […]</blockquote><p class="plain"><b>白話</b>單位不同時，數字大的會把結果帶走，所以要先標準化，再做 PCA。</p></div></div></li>
+<li class="card" id="ch05-06"><div class="film"><button class="play" type="button" data-id="1j6AguHN1MePbHq-H925ByHMhKSDRk1RH" data-title="兩個數字，會不會一起變" aria-label="播放：兩個數字，會不會一起變"><img src="ch05/06.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1j6AguHN1MePbHq-H925ByHMhKSDRk1RH/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">5・1 分 12 秒</p><h4>兩個數字，會不會一起變</h4><div class="book"><p class="where">課本第 143 頁・第 1 個公式</p><p class="sec" lang="en">Extracting the principal components step by step</p><math display="block"><msub><mi>σ</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>j</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>−</mo><msub><mi>μ</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>−</mo><msub><mi>μ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></math><p class="plain"><b>白話</b>看兩個數字會不會一起變：正的一起變大，負的一個變大、另一個變小。</p></div></div></li>
+<li class="card" id="ch05-07"><div class="film"><button class="play" type="button" data-id="14jhyHuA4zg9kVXEolZwZJdnixdH_wHXx" data-title="只變長，不轉彎的箭" aria-label="播放：只變長，不轉彎的箭"><img src="ch05/07.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/14jhyHuA4zg9kVXEolZwZJdnixdH_wHXx/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">6・1 分 06 秒</p><h4>只變長，不轉彎的箭</h4><div class="book"><p class="where">課本第 144 頁・第 1 個公式</p><p class="sec" lang="en">Extracting the principal components step by step</p><math display="block"><mi>Σ</mi><mi mathvariant="bold">v</mi><mo>=</mo><mi>λ</mi><mi mathvariant="bold">v</mi></math><p class="plain"><b>白話</b>有一種箭，用這張表去推也不會轉彎，只會變長。箭是方向，倍數是有多散。</p></div></div></li>
+<li class="card" id="ch05-08"><div class="film"><button class="play" type="button" data-id="1er_S5zU05CX3AkeeW57PzjGhHuXsV1DG" data-title="變成兩個數字，還剩幾成" aria-label="播放：變成兩個數字，還剩幾成"><img src="ch05/08.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1er_S5zU05CX3AkeeW57PzjGhHuXsV1DG/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">7・51 秒</p><h4>變成兩個數字，還剩幾成</h4><div class="book"><p class="where">課本第 144 頁・第 2 個公式</p><p class="sec" lang="en">Total and explained variance</p><math display="block"><mtext>Explained variance ratio</mtext><mo>=</mo><mfrac><msub><mi>λ</mi><mi>j</mi></msub><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>d</mi></mrow></munderover><msub><mi>λ</mi><mi>j</mi></msub></mrow></mfrac></math><p class="plain"><b>白話</b>這一個方向，占全部散開程度的幾成。</p></div></div></li>
+<li class="card" id="ch05-09"><div class="film"><button class="play" type="button" data-id="1RsBauqcpmQJB67WtKEZAdirGirIkgGMD" data-title="新的數字，是誰組成的" aria-label="播放：新的數字，是誰組成的"><img src="ch05/09.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1RsBauqcpmQJB67WtKEZAdirGirIkgGMD/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">8・54 秒</p><h4>新的數字，是誰組成的</h4><div class="book"><p class="where">課本第 152 頁・這一句</p><p class="sec" lang="en">Assessing feature contributions</p><blockquote lang="en">how much each original feature contributes to a given principal component. These contributions are often called loadings.</blockquote><p class="plain"><b>白話</b>看每種成分和新數字的關係有多大，就知道新數字在說什麼。</p></div></div></li>
+</ul></section>
+<section><h3 class="group" id="ch05-LDA">LDA<small>先看答案，找種類分得最開的方向</small></h3>
+<ul>
+<li class="card" id="ch05-10"><div class="film"><button class="play" type="button" data-id="1hm03M9Y96St7hPGqN_qf7jqDFEHoXjKZ" data-title="散得開，不等於分得開" aria-label="播放：散得開，不等於分得開"><img src="ch05/10.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1hm03M9Y96St7hPGqN_qf7jqDFEHoXjKZ/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">9・52 秒</p><h4>散得開，不等於分得開</h4><div class="book"><p class="where">課本第 154 頁・這一句</p><p class="sec" lang="en">Supervised data compression via linear discriminant analysis</p><blockquote lang="en">the goal in LDA is to find the feature subspace that optimizes class separability</blockquote><p class="plain"><b>白話</b>LDA 找的是讓種類分得最開的方向，不是散得最開的方向。</p></div></div></li>
+<li class="card" id="ch05-11"><div class="film"><button class="play" type="button" data-id="1Ak8xMibJ69uENOaNapSMQjOOq6vFXu-v" data-title="同一種酒，自己有多散" aria-label="播放：同一種酒，自己有多散"><img src="ch05/11.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1Ak8xMibJ69uENOaNapSMQjOOq6vFXu-v/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">10・57 秒</p><h4>同一種酒，自己有多散</h4><div class="book"><p class="where">課本第 157 頁・第 1、2 個公式</p><p class="sec" lang="en">Computing the scatter matrices</p><math display="block"><msub><mi mathvariant="bold">S</mi><mi>W</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>c</mi></mrow></munderover><msub><mi mathvariant="bold">S</mi><mi>i</mi></msub></math><math display="block"><msub><mi mathvariant="bold">S</mi><mi>i</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi mathvariant="bold">x</mi><mo>∈</mo><msub><mi>D</mi><mi>i</mi></msub></mrow></munder><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo>−</mo><msub><mi mathvariant="bold">m</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msup><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo>−</mo><msub><mi mathvariant="bold">m</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mi>T</mi></msup></math><p class="plain"><b>白話</b>同一種酒，離自己的中心有多遠。越小越集中。</p></div></div></li>
+<li class="card" id="ch05-12"><div class="film"><button class="play" type="button" data-id="1fodeI0UHhnZa6keUIZkPmArUTMKznuvs" data-title="不同種的酒，離得多遠" aria-label="播放：不同種的酒，離得多遠"><img src="ch05/12.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1fodeI0UHhnZa6keUIZkPmArUTMKznuvs/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">11・45 秒</p><h4>不同種的酒，離得多遠</h4><div class="book"><p class="where">課本第 158 頁・第 1 個公式</p><p class="sec" lang="en">Computing the scatter matrices</p><math display="block"><msub><mi mathvariant="bold">S</mi><mi>B</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>c</mi></mrow></munderover><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi mathvariant="bold">m</mi><mi>i</mi></msub><mo>−</mo><mi mathvariant="bold">m</mi><mo stretchy="false">)</mo><msup><mrow><mo stretchy="false">(</mo><msub><mi mathvariant="bold">m</mi><mi>i</mi></msub><mo>−</mo><mi mathvariant="bold">m</mi><mo stretchy="false">)</mo></mrow><mi>T</mi></msup></math><p class="plain"><b>白話</b>每一種酒的中心，離全部的中心有多遠。越大離得越開。</p></div></div></li>
+<li class="card" id="ch05-13"><div class="film"><button class="play" type="button" data-id="1s7yIV3nAs4kvE2dWvldt2KTVFL9hwRcS" data-title="離得遠，也要自己集中" aria-label="播放：離得遠，也要自己集中"><img src="ch05/13.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1s7yIV3nAs4kvE2dWvldt2KTVFL9hwRcS/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">12・51 秒</p><h4>離得遠，也要自己集中</h4><div class="book"><p class="where">課本第 158 頁・小節第一段文字裡的公式</p><p class="sec" lang="en">Selecting linear discriminants for the new feature subspace</p><math display="block"><msubsup><mi mathvariant="bold">S</mi><mi>W</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><msub><mi mathvariant="bold">S</mi><mi>B</mi></msub></math><p class="plain"><b>白話</b>群和群之間要拉開，同一群裡面要集中，兩個都要。</p></div></div></li>
+<li class="card" id="ch05-14"><div class="film"><button class="play" type="button" data-id="1KVhHDBTsli2dNFVt7U_1zNO0GN2MLNAn" data-title="三種酒，最多兩個方向" aria-label="播放：三種酒，最多兩個方向"><img src="ch05/14.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1KVhHDBTsli2dNFVt7U_1zNO0GN2MLNAn/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">13・50 秒</p><h4>三種酒，最多兩個方向</h4><div class="book"><p class="where">課本第 159 頁・這一句</p><p class="sec" lang="en">Selecting linear discriminants for the new feature subspace</p><blockquote lang="en">In LDA, the number of linear discriminants is at most c − 1, where c is the number of class labels […]</blockquote><p class="plain"><b>白話</b>有三種酒，最多只有兩個方向；有兩種酒，一個方向就夠。</p></div></div></li>
+</ul></section>
+<section><h3 class="group" id="ch05-t-SNE">t-SNE<small>重新畫一張圖，讓像的站在一起</small></h3>
+<ul>
+<li class="card" id="ch05-15"><div class="film"><button class="play" type="button" data-id="1adt3gE2IEVWaxKO3AQljhF9Tpm1OP3VS" data-title="資料是彎的，拍照就不行" aria-label="播放：資料是彎的，拍照就不行"><img src="ch05/15.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1adt3gE2IEVWaxKO3AQljhF9Tpm1OP3VS/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">14・56 秒</p><h4>資料是彎的，拍照就不行</h4><div class="book"><p class="where">課本第 164 頁・這一句</p><p class="sec" lang="en">Why consider nonlinear dimensionality reduction?</p><blockquote lang="en">linear transformation techniques for dimensionality reduction, such as PCA and LDA, may not be the best choice</blockquote><p class="plain"><b>白話</b>資料如果是彎的，PCA 和 LDA 就不一定適合，因為它們只能換角度。</p></div></div></li>
+<li class="card" id="ch05-16"><div class="film"><button class="play" type="button" data-id="1pRobFds-F2PZfPgiDdgf5kBlYuiKLh4I" data-title="像的，就站在一起" aria-label="播放：像的，就站在一起"><img src="ch05/16.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1pRobFds-F2PZfPgiDdgf5kBlYuiKLh4I/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">15・50 秒</p><h4>像的，就站在一起</h4><div class="book"><p class="where">課本第 166 頁・這一句</p><p class="sec" lang="en">Visualizing data via t-distributed stochastic neighbor embedding</p><blockquote lang="en">t-SNE learns to embed data points into a lower-dimensional space such that the pairwise distances in the original space are preserved.</blockquote><p class="plain"><b>白話</b>原本靠近的點，畫到新的圖上也要靠近。</p></div></div></li>
+<li class="card" id="ch05-17"><div class="film"><button class="play" type="button" data-id="1AEGU8208Imtvu_UD3rGhG-vOKT5orJ8I" data-title="新來的，沒有位置" aria-label="播放：新來的，沒有位置"><img src="ch05/17.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1AEGU8208Imtvu_UD3rGhG-vOKT5orJ8I/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">16・47 秒</p><h4>新來的，沒有位置</h4><div class="book"><p class="where">課本第 166 頁・這一句</p><p class="sec" lang="en">Visualizing data via t-distributed stochastic neighbor embedding</p><blockquote lang="en">we cannot apply t-SNE to new data points</blockquote><p class="plain"><b>白話</b>t-SNE 沒有留下配方，新來的資料放不進去，只能重畫。</p></div></div></li>
+<li class="card" id="ch05-18"><div class="film"><button class="play" type="button" data-id="1DyrD8HycqktP-QGYVi9_26SS1SqtU9xG" data-title="要看幾個鄰居" aria-label="播放：要看幾個鄰居"><img src="ch05/18.jpg" width="540" height="960" loading="lazy" alt=""><span aria-hidden="true"></span></button><a class="open" href="https://drive.google.com/file/d/1DyrD8HycqktP-QGYVi9_26SS1SqtU9xG/view" target="_blank" rel="noopener">播不出來？在雲端硬碟開啟</a></div><div><p class="meta">17・57 秒</p><h4>要看幾個鄰居</h4><div class="book"><p class="where">課本第 167 頁・這一句</p><p class="sec" lang="en">Visualizing data via t-distributed stochastic neighbor embedding</p><blockquote lang="en">t-SNE includes additional hyperparameters such as the perplexity and learning rate […]. In practice, we recommend you explore these parameters as well.</blockquote><p class="plain"><b>白話</b>Perplexity 差不多是「要顧幾個鄰居」，要多試幾個值再相信結果。</p></div></div></li>
+</ul></section>
+    <footer>課本：Raschka, Liu &amp; Mirjalili, <cite>Machine Learning with PyTorch and Scikit-Learn</cite>, Packt, 2022。頁碼是課本印刷頁碼；影片用課本的葡萄酒資料與手寫數字資料，標「示範數字」「示意」的是為了說明另外設計的例子。</footer>
   </main>
   <script>
-    const chapter = document.getElementById('chapter'), buttons = [...document.querySelectorAll('.topics button')], cards = [...document.querySelectorAll('.card')], count = document.getElementById('count');
-    let topic = 'all';
-    function apply() {
-      let n = 0;
-      for (const c of cards) { const show = c.dataset.ch === chapter.value && (topic === 'all' || c.dataset.topic === topic); c.hidden = !show; if (!show) c.querySelector('video').pause(); n += show; }
-      count.textContent = `${n} 支影片`;
-    }
-    buttons.forEach(b => b.onclick = () => { topic = b.dataset.topic; buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); apply(); });
-    function topicsFor() { for (const b of buttons) b.hidden = b.dataset.ch !== '*' && b.dataset.ch !== chapter.value; }
-    chapter.onchange = () => { topic = 'all'; buttons.forEach(x => x.setAttribute('aria-pressed', x.dataset.topic === 'all')); topicsFor(); apply(); };
-    // 看完自動接下一集（同一章、目前顯示中的下一支）
-    cards.forEach((c, i) => c.querySelector('video').addEventListener('ended', () => {
-      const nx = cards.slice(i + 1).find(o => !o.hidden); if (!nx) return;
-      nx.scrollIntoView({ behavior: 'smooth', block: 'center' }); nx.querySelector('video').play().catch(() => {});
+    // 點封面才載入雲端硬碟的播放器；同時只開一支
+    let open = null;
+    document.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => {
+      if (open) { open.frame.replaceWith(open.button); }
+      const f = document.createElement('iframe'); f.src = `https://drive.google.com/file/d/${b.dataset.id}/preview`; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+      b.replaceWith(f); open = { frame: f, button: b };
     }));
-    for (const c of cards) c.querySelector('video').addEventListener('play', e => cards.forEach(o => { const v = o.querySelector('video'); if (v !== e.target) v.pause(); }));
-    topicsFor(); apply();
   </script>
 </body>
 </html>
