@@ -8,9 +8,9 @@ Static personal academic website for GitHub Pages.
 - [資料庫 SQL 查詢練習](https://database-query-practice.wy-lee9591.chatgpt.site/)
 - [論文導讀與動畫](https://kennethwylee.github.io/Business-Intelligence/paper-reading/)
 - [IoT 動畫與考題](https://kennethwylee.github.io/IoT/animations/)
-- [ML 觀念短片](https://kennethwylee.github.io/ml/)
+- ML 觀念短片（2026-12-23 起改版中，暫時下架；重新上架時拿掉首頁 `#ml-shorts` 的 `hidden`）
 
-[Teaching](https://kennethwylee.github.io/#teaching) 按課程列出教材。在 Application to Artificial Intelligence 下可依章節、主題或關鍵字找 ML 觀念短片（第 5 章 15 支、第 6 章 20 支）。Internet of Things 提供手勢操控無人車示範。[Projects](https://kennethwylee.github.io/#projects) 介紹 FocusFlow AI、手勢操控無人車和忙碌的早餐店。
+[Teaching](https://kennethwylee.github.io/#teaching) 按課程列出教材。在 Application to Artificial Intelligence 下的 ML 觀念短片暫時下架。Internet of Things 提供手勢操控無人車示範。[Projects](https://kennethwylee.github.io/#projects) 介紹 FocusFlow AI、手勢操控無人車和忙碌的早餐店。
 
 ML 觀念短片從課程端產生的 `ml/index.html` 讀取章節、主題和影片清單，請勿手動修改該檔案。實作影片資料在 `videos/videos.js`。分享連結使用 ML 檔名（不含副檔名）或實作影片 ID，請保持唯一，輪替時避免將舊 ID 用於其他內容。
 
