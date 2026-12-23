@@ -26,3 +26,6 @@ secrets.*
 Thumbs.db
 .idea/
 .vscode/
+
+# Cloudflare 工具的暫存
+.wrangler/
